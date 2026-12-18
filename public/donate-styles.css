@@ -1,0 +1,878 @@
+/* Muskan Sansthan Campaigns Grid, Inline Donate Controls & Interactive Modal */
+
+.ms-campaigns-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 3rem;
+}
+
+@media (min-width: 680px) {
+  .ms-campaigns-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .ms-campaigns-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ms-campaign-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 30px;
+  background: var(--muted);
+  color: var(--foreground);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ms-campaign-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.32);
+}
+
+.ms-campaign-card.is-featured {
+  background: #0d0e12;
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+.ms-card-media {
+  position: relative;
+  width: 100%;
+  height: 184px;
+  overflow: hidden;
+  background: #0d0e12;
+}
+
+.ms-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-campaign-card:hover .ms-card-media img {
+  transform: scale(1.05);
+}
+
+.ms-card-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 11 14 / 0.72), rgb(10 11 14 / 0.1) 55%, transparent);
+  pointer-events: none;
+}
+
+.ms-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgb(13 14 18 / 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.ms-card-video-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 0.92);
+  color: #0d0e12;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ms-card-video-chip:hover {
+  background: #ffffff;
+  transform: scale(1.03);
+}
+
+.ms-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.ms-card-title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.ms-card-desc {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.ms-campaign-card.is-featured .ms-card-desc {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.ms-card-amounts-label {
+  margin: 16px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.ms-campaign-card.is-featured .ms-card-amounts-label {
+  color: rgb(255 255 255 / 0.65);
+}
+
+.ms-card-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ms-card-amt-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-card-amt-chip:hover {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.ms-campaign-card.is-featured .ms-card-amt-chip {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.ms-campaign-card.is-featured .ms-card-amt-chip:hover {
+  background: #ffffff;
+  color: #0d0e12;
+  border-color: #ffffff;
+}
+
+.ms-card-actions {
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-card-donate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.ms-card-donate-btn:hover {
+  opacity: 0.88;
+}
+
+.ms-card-donate-btn:active {
+  transform: scale(0.98);
+}
+
+.ms-campaign-card.is-featured .ms-card-donate-btn {
+  background: #ffffff;
+  color: #0d0e12;
+}
+
+.ms-card-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.ms-card-secondary-link:hover {
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+
+.ms-campaign-card.is-featured .ms-card-secondary-link {
+  color: rgb(255 255 255 / 0.88);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.ms-campaign-card.is-featured .ms-card-secondary-link:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* Inline Donate Buttons across all sections */
+.ms-donate-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.ms-donate-inline:hover {
+  opacity: 0.88;
+}
+
+.ms-donate-inline:active {
+  transform: scale(0.97);
+}
+
+.ms-donate-inline--surface {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.ms-donate-inline--ghost {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  color: var(--foreground);
+}
+
+.ms-donate-inline--glass {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  background: rgb(255 255 255 / 0.92);
+  color: #0d0e12;
+}
+
+.ms-donate-inline--glass:hover {
+  opacity: 1;
+  background: #ffffff;
+}
+
+.ms-donate-inline--sm {
+  height: 36px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+.ms-pricing-summary-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--muted);
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+
+/* Modal Backdrop & Dialog */
+.ms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(10 11 14 / 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ms-modal-dialog {
+  width: 100%;
+  max-width: 980px;
+  max-height: calc(100svh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  box-shadow: 0 32px 80px -24px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  outline: none;
+}
+
+.ms-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.ms-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ms-modal-logo {
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.ms-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.ms-modal-brand h3 {
+  margin: 2px 0 0;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.ms-close-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ms-close-btn:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ms-campaign-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 22px;
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  scrollbar-width: thin;
+}
+
+.ms-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-chip-btn.is-active {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.ms-chip-num {
+  font-size: 11px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.ms-tab-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ms-tab-btn.is-active {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ms-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px;
+}
+
+.ms-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+@media (min-width: 780px) {
+  .ms-details-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.ms-hero-thumb {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 210px;
+  background: #0d0e12;
+}
+
+.ms-hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ms-play-overlay {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: rgb(13 14 18 / 0.84);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.ms-play-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0d0e12;
+  font-size: 10px;
+}
+
+.ms-summary {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.ms-highlights {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+.ms-highlights svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: var(--foreground);
+}
+
+.ms-donate-col {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--muted);
+}
+
+.ms-amount-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ms-selected-readout {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-selected-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--foreground);
+  background: var(--background);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.ms-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (min-width: 520px) {
+  .ms-amount-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ms-amt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-amt-btn.is-selected {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.ms-amt-val {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-amt-note {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  opacity: 0.8;
+}
+
+.ms-custom-wrap {
+  margin-top: 14px;
+}
+
+.ms-custom-wrap label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin-bottom: 6px;
+}
+
+.ms-custom-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--background);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.ms-custom-box span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ms-custom-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 14.5px;
+  outline: none;
+}
+
+.ms-action-stack {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ms-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.ms-action-subrow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ms-btn-secondary,
+.ms-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ms-btn-secondary {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.ms-btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.ms-video-shell {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0d0e12;
+}
+
+.ms-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ms-video-caption {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+
+.ms-video-caption p {
+  margin: 0;
+}
+
+.ms-link-inline {
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ms-video-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--muted);
+  align-items: center;
+}
+
+@media (min-width: 680px) {
+  .ms-video-empty {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+.ms-video-fallback-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.ms-video-empty-body h4,
+.ms-upi-copy h4 {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ms-video-empty-body p,
+.ms-upi-copy p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.ms-upi-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--muted);
+  align-items: center;
+}
+
+@media (min-width: 680px) {
+  .ms-upi-panel {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+.ms-upi-qr-card {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.ms-upi-qr-img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.ms-upi-meta a {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.ms-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 22px;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+.ms-modal-foot a {
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+}

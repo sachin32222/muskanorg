@@ -1,0 +1,6 @@
+{
+  "name": "Muskan Sansthan: Serving Vulnerable Lives Since 1991",
+  "description": "Muskan Sansthan empowers underprivileged children, women, elders, and disabled individuals in Dungarpur, Rajasthan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
